@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Naked PMU Cape Town — Luxury beauty design system.
+   All colors MUST be HSL. Nude / beige / soft gold palette. */
+
+@layer base {
+  :root {
+    --background: 36 30% 97%;          /* warm ivory */
+    --foreground: 25 15% 18%;          /* deep mocha */
+
+    --card: 36 30% 99%;
+    --card-foreground: 25 15% 18%;
+
+    --popover: 36 30% 99%;
+    --popover-foreground: 25 15% 18%;
+
+    --primary: 25 25% 22%;             /* rich brown */
+    --primary-foreground: 36 30% 97%;
+
+    --secondary: 32 25% 90%;           /* soft beige */
+    --secondary-foreground: 25 25% 22%;
+
+    --muted: 32 20% 93%;
+    --muted-foreground: 25 10% 42%;
+
+    --accent: 36 45% 65%;              /* soft gold */
+    --accent-foreground: 25 25% 18%;
+
+    --gold: 36 50% 58%;
+    --gold-foreground: 36 30% 97%;
+    --nude: 28 35% 82%;
+    --blush: 14 40% 88%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 36 30% 97%;
+
+    --border: 32 20% 85%;
+    --input: 32 20% 88%;
+    --ring: 36 45% 55%;
+
+    --radius: 0.25rem;
+
+    --gradient-luxe: linear-gradient(135deg, hsl(36 35% 95%) 0%, hsl(28 30% 88%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(36 50% 65%) 0%, hsl(30 45% 50%) 100%);
+    --shadow-soft: 0 20px 60px -20px hsl(25 25% 22% / 0.15);
+    --shadow-elegant: 0 30px 80px -30px hsl(25 25% 22% / 0.25);
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 36 30% 97%;
+    --sidebar-foreground: 25 15% 18%;
+    --sidebar-primary: 25 25% 22%;
+    --sidebar-primary-foreground: 36 30% 97%;
+    --sidebar-accent: 32 25% 90%;
+    --sidebar-accent-foreground: 25 25% 22%;
+    --sidebar-border: 32 20% 85%;
+    --sidebar-ring: 36 45% 55%;
+  }
+
+  .dark {
+    --background: 25 15% 10%;
+    --foreground: 36 30% 95%;
+    --card: 25 15% 12%;
+    --card-foreground: 36 30% 95%;
+    --popover: 25 15% 12%;
+    --popover-foreground: 36 30% 95%;
+    --primary: 36 30% 95%;
+    --primary-foreground: 25 15% 10%;
+    --secondary: 25 10% 18%;
+    --secondary-foreground: 36 30% 95%;
+    --muted: 25 10% 18%;
+    --muted-foreground: 36 15% 65%;
+    --accent: 36 45% 60%;
+    --accent-foreground: 25 15% 10%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 36 30% 95%;
+    --border: 25 10% 22%;
+    --input: 25 10% 22%;
+    --ring: 36 45% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4, h5, .font-serif {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .gradient-luxe { background: var(--gradient-luxe); }
+  .gradient-gold { background: var(--gradient-gold); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s var(--transition-smooth), transform 0.9s var(--transition-smooth);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hover-lift {
+    transition: transform 0.5s var(--transition-smooth), box-shadow 0.5s var(--transition-smooth);
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .gold-underline {
+    background-image: linear-gradient(hsl(var(--gold)), hsl(var(--gold)));
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.5s var(--transition-smooth);
+  }
+  .gold-underline:hover { background-size: 100% 1px; }
+}
